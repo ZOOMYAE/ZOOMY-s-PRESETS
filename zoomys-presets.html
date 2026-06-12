@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOOMY's PRESETS — Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0F;
+    --surface: #12121C;
+    --surface2: #1A1A2E;
+    --purple: #7B2FFF;
+    --purple-dim: #4A1A99;
+    --cyan: #00F5FF;
+    --cyan-dim: #007A80;
+    --white: #F0F0F5;
+    --gray: #8888A0;
+    --border: rgba(123, 47, 255, 0.25);
+    --glow-purple: 0 0 30px rgba(123,47,255,0.4);
+    --glow-cyan: 0 0 20px rgba(0,245,255,0.3);
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--purple-dim); border-radius: 3px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span.z { color: var(--cyan); }
+  .nav-logo span.dot { width: 6px; height: 6px; background: var(--purple); border-radius: 50%; display: inline-block; }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: var(--gray); text-decoration: none; font-size: 0.85rem;
+    letter-spacing: 0.04em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--purple); color: var(--white);
+    border: none; padding: 8px 20px;
+    border-radius: 6px; font-family: 'Inter', sans-serif;
+    font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    letter-spacing: 0.04em; transition: all 0.2s;
+  }
+  .nav-cta:hover { background: #9040FF; box-shadow: var(--glow-purple); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(123,47,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(123,47,255,0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute; top: 20%; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(123,47,255,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,245,255,0.08); border: 1px solid rgba(0,245,255,0.2);
+    padding: 6px 16px; border-radius: 999px;
+    font-size: 0.75rem; color: var(--cyan); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 28px;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; }
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.02em; margin-bottom: 20px;
+    max-width: 900px;
+  }
+  h1 .accent { color: var(--purple); }
+  h1 .accent2 { color: var(--cyan); }
+  .hero-sub {
+    color: var(--gray); font-size: 1.05rem;
+    max-width: 520px; margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    background: var(--purple); color: var(--white);
+    padding: 13px 32px; border-radius: 8px; border: none;
+    font-family: 'Inter', sans-serif; font-size: 0.9rem;
+    font-weight: 600; cursor: pointer; letter-spacing: 0.03em;
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { background: #9040FF; box-shadow: var(--glow-purple); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 13px 32px; border-radius: 8px;
+    border: 1px solid var(--border);
+    font-family: 'Inter', sans-serif; font-size: 0.9rem;
+    font-weight: 500; cursor: pointer; transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 70px;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.9rem; font-weight: 700; color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--purple); }
+  .stat-label { font-size: 0.78rem; color: var(--gray); letter-spacing: 0.05em; margin-top: 4px; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 5%; }
+  .section-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--purple); margin-bottom: 12px; font-weight: 600;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+    font-weight: 700; line-height: 1.15;
+    margin-bottom: 40px;
+  }
+
+  /* ── CATEGORY TABS ── */
+  .categories {
+    background: var(--surface);
+    padding: 60px 5%;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .cat-tabs {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 0;
+  }
+  .cat-tab {
+    padding: 9px 20px; border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--gray);
+    font-family: 'Inter', sans-serif; font-size: 0.82rem;
+    cursor: pointer; transition: all 0.2s; letter-spacing: 0.03em;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .cat-tab .icon { font-size: 1rem; }
+  .cat-tab.active, .cat-tab:hover {
+    background: rgba(123,47,255,0.15);
+    border-color: var(--purple); color: var(--white);
+  }
+  .cat-tab.active { box-shadow: inset 0 0 12px rgba(123,47,255,0.1); }
+
+  /* ── PRODUCTS GRID ── */
+  .products-section { background: var(--bg); }
+  .filters-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 32px; flex-wrap: wrap; gap: 14px;
+  }
+  .search-input {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--white); padding: 10px 16px 10px 40px;
+    border-radius: 8px; font-family: 'Inter', sans-serif;
+    font-size: 0.85rem; width: 260px; outline: none;
+    transition: border-color 0.2s; position: relative;
+  }
+  .search-wrap { position: relative; }
+  .search-icon {
+    position: absolute; left: 12px; top: 50%;
+    transform: translateY(-50%); color: var(--gray);
+    font-size: 0.85rem; pointer-events: none;
+  }
+  .search-input:focus { border-color: var(--purple); }
+  .sort-select {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--gray); padding: 10px 14px;
+    border-radius: 8px; font-family: 'Inter', sans-serif;
+    font-size: 0.82rem; outline: none; cursor: pointer;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 22px;
+  }
+
+  /* ── PRODUCT CARD ── */
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    transition: all 0.3s; cursor: pointer;
+    position: relative;
+  }
+  .product-card:hover {
+    border-color: var(--purple);
+    transform: translateY(-4px);
+    box-shadow: var(--glow-purple);
+  }
+  .card-thumb {
+    position: relative; height: 165px;
+    background: var(--surface2);
+    overflow: hidden;
+  }
+  /* Glitch scan-line effect — the signature */
+  .card-thumb::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0,0,0,0.08) 3px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .product-card:hover .card-thumb::after { opacity: 1; }
+  .thumb-bg {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.8rem;
+    transition: transform 0.4s;
+  }
+  .product-card:hover .thumb-bg { transform: scale(1.08); }
+  .card-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--gray); font-size: 0.68rem; padding: 3px 9px;
+    border-radius: 4px; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .card-badge.hot { border-color: var(--cyan); color: var(--cyan); }
+  .card-badge.new { border-color: var(--purple); color: var(--purple); }
+  .card-badge.free { border-color: #22FF88; color: #22FF88; }
+  .card-body { padding: 16px 18px 20px; }
+  .card-platform {
+    font-size: 0.7rem; color: var(--gray); letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .card-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem; font-weight: 600; margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .card-desc { font-size: 0.8rem; color: var(--gray); margin-bottom: 14px; line-height: 1.5; }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--cyan);
+  }
+  .card-price.free-price { color: #22FF88; }
+  .card-price .old {
+    font-size: 0.75rem; color: var(--gray);
+    text-decoration: line-through; margin-left: 6px; font-weight: 400;
+  }
+  .btn-buy {
+    background: var(--purple); color: var(--white);
+    border: none; padding: 7px 16px; border-radius: 6px;
+    font-family: 'Inter', sans-serif; font-size: 0.78rem;
+    font-weight: 600; cursor: pointer; transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .btn-buy:hover { background: #9040FF; box-shadow: var(--glow-purple); }
+  .card-stars { font-size: 0.72rem; color: #FFC107; margin-bottom: 3px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; width: 100%; max-width: 520px;
+    padding: 36px; position: relative;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none; color: var(--gray);
+    font-size: 1.4rem; cursor: pointer; transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--white); }
+  .modal-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.4rem; font-weight: 700; margin-bottom: 6px;
+  }
+  .modal-sub { color: var(--gray); font-size: 0.85rem; margin-bottom: 28px; }
+  .modal-price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem; font-weight: 700; color: var(--cyan);
+    margin-bottom: 24px;
+  }
+  .payment-label {
+    font-size: 0.75rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--gray); margin-bottom: 12px;
+  }
+  .payment-methods { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+  .pay-btn {
+    flex: 1; min-width: 130px;
+    border: 1px solid var(--border); background: var(--surface2);
+    color: var(--white); padding: 12px 16px; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: all 0.2s; font-family: 'Inter', sans-serif;
+  }
+  .pay-btn:hover { border-color: var(--purple); background: rgba(123,47,255,0.1); }
+  .pay-btn.paypal:hover { border-color: #009CDE; background: rgba(0,156,222,0.1); }
+  .pay-btn .pay-icon { font-size: 1.1rem; }
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--gray); font-size: 0.75rem; margin-bottom: 20px;
+  }
+  .divider::before, .divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-group label {
+    display: block; font-size: 0.75rem; color: var(--gray);
+    letter-spacing: 0.05em; margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .form-group input {
+    width: 100%; background: var(--surface2); border: 1px solid var(--border);
+    color: var(--white); padding: 11px 14px; border-radius: 8px;
+    font-family: 'Inter', sans-serif; font-size: 0.88rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus { border-color: var(--purple); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-checkout {
+    width: 100%; background: var(--purple); color: var(--white);
+    border: none; padding: 14px; border-radius: 8px;
+    font-family: 'Inter', sans-serif; font-size: 0.9rem;
+    font-weight: 700; cursor: pointer; transition: all 0.25s;
+    letter-spacing: 0.04em; margin-top: 6px;
+  }
+  .btn-checkout:hover { background: #9040FF; box-shadow: var(--glow-purple); }
+  .secure-note {
+    text-align: center; color: var(--gray); font-size: 0.72rem;
+    margin-top: 12px; display: flex; align-items: center;
+    justify-content: center; gap: 5px;
+  }
+
+  /* ── SELL SECTION ── */
+  .sell-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .sell-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: center;
+  }
+  .sell-steps { display: flex; flex-direction: column; gap: 22px; margin-top: 24px; }
+  .sell-step {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(123,47,255,0.15); border: 1px solid var(--purple-dim);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif; font-size: 0.82rem;
+    font-weight: 700; color: var(--purple); flex-shrink: 0;
+  }
+  .step-content h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem; font-weight: 600; margin-bottom: 4px;
+  }
+  .step-content p { font-size: 0.82rem; color: var(--gray); }
+  .sell-form-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 32px;
+  }
+  .sell-form-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.15rem; font-weight: 700; margin-bottom: 22px;
+  }
+  .platform-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .chip {
+    padding: 6px 14px; border-radius: 6px;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--gray); font-size: 0.78rem; cursor: pointer;
+    transition: all 0.2s; font-family: 'Inter', sans-serif;
+  }
+  .chip:hover, .chip.active {
+    border-color: var(--cyan); color: var(--cyan);
+    background: rgba(0,245,255,0.06);
+  }
+
+  /* ── FEATURED CREATORS ── */
+  .creators-section { background: var(--bg); }
+  .creators-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+  }
+  .creator-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 22px;
+    text-align: center; transition: all 0.25s;
+  }
+  .creator-card:hover { border-color: var(--cyan); }
+  .creator-avatar {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--surface2); margin: 0 auto 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    border: 2px solid var(--border);
+  }
+  .creator-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem; font-weight: 600; margin-bottom: 4px;
+  }
+  .creator-meta { font-size: 0.75rem; color: var(--gray); }
+  .creator-sales { color: var(--cyan); font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 60px 5% 30px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+  .footer-brand .nav-logo { margin-bottom: 14px; font-size: 1.1rem; }
+  .footer-brand p { font-size: 0.82rem; color: var(--gray); line-height: 1.7; max-width: 260px; }
+  .footer-col h5 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--white); margin-bottom: 16px;
+  }
+  .footer-col a {
+    display: block; color: var(--gray); text-decoration: none;
+    font-size: 0.82rem; margin-bottom: 10px; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 22px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 0.75rem; color: var(--gray); }
+  .payment-icons { display: flex; gap: 8px; }
+  .pay-icon-badge {
+    background: var(--surface2); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 5px;
+    font-size: 0.7rem; color: var(--gray);
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 28px; right: 28px; z-index: 300;
+    background: var(--surface); border: 1px solid var(--purple);
+    color: var(--white); padding: 14px 22px; border-radius: 10px;
+    font-size: 0.85rem; box-shadow: var(--glow-purple);
+    transform: translateY(20px); opacity: 0;
+    transition: all 0.3s; pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .sell-inner { grid-template-columns: 1fr; gap: 36px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    .hero-stats { gap: 28px; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+  /* thumb colors */
+  .t1 { background: linear-gradient(135deg, #1a0a3e 0%, #3d1478 100%); }
+  .t2 { background: linear-gradient(135deg, #0a1e2e 0%, #003d5c 100%); }
+  .t3 { background: linear-gradient(135deg, #1a2e0a 0%, #2d5c00 100%); }
+  .t4 { background: linear-gradient(135deg, #2e1a0a 0%, #5c2d00 100%); }
+  .t5 { background: linear-gradient(135deg, #0a0a2e 0%, #00005c 100%); }
+  .t6 { background: linear-gradient(135deg, #2e0a1a 0%, #5c0030 100%); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="z">ZOOMY'S</span> PRESETS <span class="dot"></span>
+  </div>
+  <div class="nav-links">
+    <a href="#marketplace">Explorar</a>
+    <a href="#sell">Vender</a>
+    <a href="#creators">Creadores</a>
+    <a href="#">FAQ</a>
+    <button class="nav-cta" onclick="openSellModal()">Subir Preset</button>
+  </div>
+  <button class="nav-cta" style="display:none" onclick="openSellModal()">Subir</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-badge">Marketplace de edición #1</div>
+  <h1>
+    Presets & Plugins<br>
+    para <span class="accent">editar</span> como<br>
+    un <span class="accent2">pro</span>
+  </h1>
+  <p class="hero-sub">
+    Descubre miles de presets para After Effects, Alight Motion, CapCut y más.
+    Vende tus creaciones. Paga con PayPal o tarjeta.
+  </p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="document.getElementById('marketplace').scrollIntoView({behavior:'smooth'})">Explorar presets</button>
+    <button class="btn-secondary" onclick="openSellModal()">Vender mis presets →</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">4.2K<span>+</span></div>
+      <div class="stat-label">Presets disponibles</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">18K<span>+</span></div>
+      <div class="stat-label">Usuarios activos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">320<span>+</span></div>
+      <div class="stat-label">Creadores</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">99<span>%</span></div>
+      <div class="stat-label">Satisfacción</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="categories">
+  <p class="section-eyebrow">Explorar por plataforma</p>
+  <div class="cat-tabs">
+    <button class="cat-tab active" onclick="filterCat(this,'all')"><span class="icon">⚡</span>Todos</button>
+    <button class="cat-tab" onclick="filterCat(this,'after effects')"><span class="icon">🎬</span>After Effects</button>
+    <button class="cat-tab" onclick="filterCat(this,'alight motion')"><span class="icon">✨</span>Alight Motion</button>
+    <button class="cat-tab" onclick="filterCat(this,'capcut')"><span class="icon">✂️</span>CapCut</button>
+    <button class="cat-tab" onclick="filterCat(this,'premiere')"><span class="icon">🎞️</span>Premiere Pro</button>
+    <button class="cat-tab" onclick="filterCat(this,'lightroom')"><span class="icon">📸</span>Lightroom</button>
+    <button class="cat-tab" onclick="filterCat(this,'davinci')"><span class="icon">🎨</span>DaVinci Resolve</button>
+    <button class="cat-tab" onclick="filterCat(this,'plugin')"><span class="icon">🔌</span>Plugins</button>
+  </div>
+</div>
+
+<!-- MARKETPLACE -->
+<section class="products-section" id="marketplace">
+  <div class="filters-row">
+    <div>
+      <p class="section-eyebrow">Marketplace</p>
+      <h2 class="section-title" style="margin-bottom:0">Presets destacados</h2>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" type="text" placeholder="Buscar presets..." oninput="searchProducts(this.value)">
+      </div>
+      <select class="sort-select" onchange="sortProducts(this.value)">
+        <option value="featured">Destacados</option>
+        <option value="price-asc">Precio: menor</option>
+        <option value="price-desc">Precio: mayor</option>
+        <option value="newest">Más nuevos</option>
+      </select>
+    </div>
+  </div>
+  <div class="products-grid" id="products-grid"></div>
+</section>
+
+<!-- SELL SECTION -->
+<section class="sell-section" id="sell">
+  <div class="sell-inner">
+    <div>
+      <p class="section-eyebrow">Para creadores</p>
+      <h2 class="section-title">Monetiza tu<br>talento de edición</h2>
+      <p style="color:var(--gray);font-size:0.9rem;max-width:420px;line-height:1.8">
+        Sube tus presets y plugins, pon tu precio y cobra directamente por PayPal o transferencia bancaria. Tú te quedas el 85% de cada venta.
+      </p>
+      <div class="sell-steps">
+        <div class="sell-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>Crea tu cuenta de creador</h4>
+            <p>Regístrate gratis y verifica tu perfil en minutos.</p>
+          </div>
+        </div>
+        <div class="sell-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>Sube tu preset o plugin</h4>
+            <p>Agrega descripción, portada, plataforma compatible y precio.</p>
+          </div>
+        </div>
+        <div class="sell-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>Cobra tus ventas</h4>
+            <p>Recibe pagos vía PayPal o cuenta bancaria cada semana.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sell-form-card">
+      <h3>📤 Subir un preset</h3>
+      <div class="form-group">
+        <label>Nombre del preset</label>
+        <input type="text" placeholder="Ej: Neon Glow Pack v2">
+      </div>
+      <div class="form-group">
+        <label>Plataforma compatible</label>
+        <div class="platform-chips">
+          <button class="chip active">After Effects</button>
+          <button class="chip">Alight Motion</button>
+          <button class="chip">CapCut</button>
+          <button class="chip">Premiere</button>
+          <button class="chip">DaVinci</button>
+          <button class="chip">Otro</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Precio (USD)</label>
+        <input type="number" placeholder="0.00 (gratis) o tu precio">
+      </div>
+      <div class="form-group">
+        <label>Descripción breve</label>
+        <input type="text" placeholder="¿Qué incluye tu preset?">
+      </div>
+      <button class="btn-checkout" onclick="showToast('✅ Preset enviado para revisión')">Enviar para revisión</button>
+    </div>
+  </div>
+</section>
+
+<!-- CREATORS -->
+<section class="creators-section" id="creators">
+  <p class="section-eyebrow">Comunidad</p>
+  <h2 class="section-title">Top creadores del mes</h2>
+  <div class="creators-grid" id="creators-grid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo"><span class="z">ZOOMY'S</span> PRESETS <span class="dot"></span></div>
+      <p>El marketplace de presets y plugins de edición de video más grande para la comunidad hispana.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Marketplace</h5>
+      <a href="#">After Effects</a>
+      <a href="#">Alight Motion</a>
+      <a href="#">CapCut</a>
+      <a href="#">Premiere Pro</a>
+      <a href="#">DaVinci Resolve</a>
+    </div>
+    <div class="footer-col">
+      <h5>Creadores</h5>
+      <a href="#">Vender presets</a>
+      <a href="#">Dashboard</a>
+      <a href="#">Guía de uploads</a>
+      <a href="#">Pagos & retiros</a>
+    </div>
+    <div class="footer-col">
+      <h5>Soporte</h5>
+      <a href="#">FAQ</a>
+      <a href="#">Contacto</a>
+      <a href="#">Términos de uso</a>
+      <a href="#">Privacidad</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 ZOOMY's PRESETS. Todos los derechos reservados.</p>
+    <div class="payment-icons">
+      <span class="pay-icon-badge">💳 Visa</span>
+      <span class="pay-icon-badge">💳 Mastercard</span>
+      <span class="pay-icon-badge">🅿️ PayPal</span>
+    </div>
+  </div>
+</footer>
+
+<!-- PURCHASE MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <p class="section-eyebrow" id="modal-platform">After Effects</p>
+    <h2 class="modal-title" id="modal-title">Preset Pack</h2>
+    <p class="modal-sub" id="modal-desc">Descripción del preset</p>
+    <div class="modal-price" id="modal-price">$4.99</div>
+
+    <p class="payment-label">Pagar con</p>
+    <div class="payment-methods">
+      <button class="pay-btn paypal" onclick="selectPay('paypal')">
+        <span class="pay-icon">🅿️</span> PayPal
+      </button>
+      <button class="pay-btn" onclick="selectPay('card')">
+        <span class="pay-icon">💳</span> Tarjeta
+      </button>
+    </div>
+
+    <div id="card-form" style="display:none">
+      <div class="divider">Datos de tarjeta</div>
+      <div class="form-group">
+        <label>Nombre en la tarjeta</label>
+        <input type="text" placeholder="Juan Pérez">
+      </div>
+      <div class="form-group">
+        <label>Número de tarjeta</label>
+        <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Vencimiento</label>
+          <input type="text" placeholder="MM/AA" maxlength="5">
+        </div>
+        <div class="form-group">
+          <label>CVV</label>
+          <input type="text" placeholder="123" maxlength="4">
+        </div>
+      </div>
+    </div>
+
+    <div id="paypal-form" style="display:none">
+      <div class="divider">Correo PayPal</div>
+      <div class="form-group">
+        <label>Email de PayPal</label>
+        <input type="email" placeholder="tu@paypal.com">
+      </div>
+    </div>
+
+    <button class="btn-checkout" id="checkout-btn" onclick="completePurchase()">Confirmar pago</button>
+    <p class="secure-note">🔒 Pago 100% seguro y encriptado · Descarga inmediata</p>
+  </div>
+</div>
+
+<!-- SELL MODAL -->
+<div class="modal-overlay" id="sell-modal" onclick="closeSellOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeSellModal()">✕</button>
+    <p class="section-eyebrow">Para creadores</p>
+    <h2 class="modal-title">Sube tu preset</h2>
+    <p class="modal-sub">Únete a nuestra comunidad de creadores y empieza a vender hoy.</p>
+    <div class="form-group">
+      <label>Tu nombre / alias</label>
+      <input type="text" placeholder="Ej: ZoomyEdits">
+    </div>
+    <div class="form-group">
+      <label>Email de contacto</label>
+      <input type="email" placeholder="tu@email.com">
+    </div>
+    <div class="form-group">
+      <label>Plataforma</label>
+      <input type="text" placeholder="Ej: After Effects, CapCut...">
+    </div>
+    <div class="form-group">
+      <label>Precio (USD)</label>
+      <input type="number" placeholder="0 = gratis">
+    </div>
+    <button class="btn-checkout" onclick="closeSellModal();showToast('🎉 ¡Solicitud enviada! Te contactaremos pronto')">
+      Enviar solicitud
+    </button>
+    <p class="secure-note">✅ Revisión en menos de 24h · Tú conservas el 85%</p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── DATA ──
+  const products = [
+    { id:1, name:"Neon Glow Bundle", platform:"After Effects", desc:"15 efectos neón animados, perfectos para intros y highlights.", price:7.99, oldPrice:14, badge:"hot", emoji:"🌟", cat:"after effects", stars:5 },
+    { id:2, name:"Smooth Motion Pack", platform:"Alight Motion", desc:"50 transiciones fluidas con curvas de easing personalizadas.", price:4.99, oldPrice:null, badge:"new", emoji:"✨", cat:"alight motion", stars:5 },
+    { id:3, name:"Viral Transitions", platform:"CapCut", desc:"30 transiciones virales de TikTok listas para usar.", price:2.99, oldPrice:null, badge:"hot", emoji:"✂️", cat:"capcut", stars:4 },
+    { id:4, name:"Cinematic LUTs Pack", platform:"Premiere Pro", desc:"20 LUTs cinematográficos estilo Hollywood y A24.", price:9.99, oldPrice:20, badge:null, emoji:"🎞️", cat:"premiere", stars:5 },
+    { id:5, name:"Glitch FX Suite", platform:"After Effects", desc:"Plugin completo con 80 efectos glitch y distorsión.", price:14.99, oldPrice:null, badge:null, emoji:"⚡", cat:"after effects", stars:5 },
+    { id:6, name:"Starter Presets", platform:"Alight Motion", desc:"Pack gratuito ideal para empezar. 20 presets básicos.", price:0, oldPrice:null, badge:"free", emoji:"🎁", cat:"alight motion", stars:4 },
+    { id:7, name:"Moody Color Grade", platform:"Lightroom", desc:"12 presets de color moody para fotos y reels.", price:3.99, oldPrice:null, badge:null, emoji:"📸", cat:"lightroom", stars:4 },
+    { id:8, name:"Speed Ramp Master", platform:"DaVinci Resolve", desc:"Macro de speed ramp automático con música sincronizada.", price:11.99, oldPrice:18, badge:"new", emoji:"🎨", cat:"davinci", stars:5 },
+    { id:9, name:"Text Animator Pro", platform:"After Effects", desc:"Plugin de animación de texto con 60+ estilos.", price:19.99, oldPrice:35, badge:null, emoji:"🔤", cat:"plugin", stars:5 },
+    { id:10, name:"Beat Sync Transitions", platform:"CapCut", desc:"Transiciones que se sincronizan automáticamente con el beat.", price:5.99, oldPrice:null, badge:"hot", emoji:"🎵", cat:"capcut", stars:4 },
+    { id:11, name:"Retro VHS Filter", platform:"Alight Motion", desc:"Filtro retro VHS con ruido de film y aberración cromática.", price:1.99, oldPrice:null, badge:null, emoji:"📼", cat:"alight motion", stars:4 },
+    { id:12, name:"3D Layer Pack", platform:"After Effects", desc:"25 composiciones 3D listas para insertar en tus proyectos.", price:12.99, oldPrice:22, badge:null, emoji:"🧊", cat:"after effects", stars:5 },
+  ];
+
+  const creators = [
+    { name:"ZoomyFX", avatar:"🧑‍💻", sales:"1.2K ventas", specialty:"After Effects" },
+    { name:"NeonEdits", avatar:"🎨", sales:"890 ventas", specialty:"Alight Motion" },
+    { name:"ViralCuts", avatar:"✂️", sales:"2.1K ventas", specialty:"CapCut" },
+    { name:"CineCrafter", avatar:"🎬", sales:"756 ventas", specialty:"Premiere" },
+    { name:"GlitchMaster", avatar:"⚡", sales:"1.5K ventas", specialty:"Plugins" },
+    { name:"LUTQueen", avatar:"📸", sales:"634 ventas", specialty:"Lightroom" },
+  ];
+
+  let filtered = [...products];
+  let activeCategory = 'all';
+  let currentProduct = null;
+
+  // ── RENDER ──
+  function renderProducts(list) {
+    const grid = document.getElementById('products-grid');
+    grid.innerHTML = list.map(p => `
+      <div class="product-card" onclick="openModal(${p.id})">
+        <div class="card-thumb">
+          <div class="thumb-bg t${(p.id%6)+1}">${p.emoji}</div>
+          ${p.badge ? `<span class="card-badge ${p.badge}">${p.badge === 'hot' ? '🔥 Hot' : p.badge === 'new' ? '✦ New' : '🎁 Gratis'}</span>` : ''}
+        </div>
+        <div class="card-body">
+          <p class="card-platform">${p.platform}</p>
+          <div class="card-stars">${'★'.repeat(p.stars)}${'☆'.repeat(5-p.stars)}</div>
+          <h3 class="card-name">${p.name}</h3>
+          <p class="card-desc">${p.desc}</p>
+          <div class="card-footer">
+            <div class="card-price ${p.price===0?'free-price':''}">
+              ${p.price === 0 ? 'GRATIS' : `$${p.price.toFixed(2)}`}
+              ${p.oldPrice ? `<span class="old">$${p.oldPrice}</span>` : ''}
+            </div>
+            <button class="btn-buy">${p.price === 0 ? 'Descargar' : 'Comprar'}</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderCreators() {
+    document.getElementById('creators-grid').innerHTML = creators.map(c => `
+      <div class="creator-card">
+        <div class="creator-avatar">${c.avatar}</div>
+        <div class="creator-name">${c.name}</div>
+        <div class="creator-meta">${c.specialty}<br><span class="creator-sales">${c.sales}</span></div>
+      </div>
+    `).join('');
+  }
+
+  // ── FILTERS ──
+  function filterCat(el, cat) {
+    document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    activeCategory = cat;
+    applyFilters();
+  }
+
+  function searchProducts(q) {
+    applyFilters(q);
+  }
+
+  function sortProducts(v) {
+    applyFilters(null, v);
+  }
+
+  function applyFilters(q, sort) {
+    let list = [...products];
+    if (activeCategory !== 'all') {
+      list = list.filter(p => p.cat === activeCategory || p.platform.toLowerCase().includes(activeCategory));
+    }
+    const search = q !== undefined ? q : (document.querySelector('.search-input')?.value || '');
+    if (search) list = list.filter(p =>
+      p.name.toLowerCase().includes(search.toLowerCase()) ||
+      p.platform.toLowerCase().includes(search.toLowerCase())
+    );
+    const sortVal = sort || document.querySelector('.sort-select')?.value || 'featured';
+    if (sortVal === 'price-asc') list.sort((a,b) => a.price - b.price);
+    if (sortVal === 'price-desc') list.sort((a,b) => b.price - a.price);
+    if (sortVal === 'newest') list.reverse();
+    renderProducts(list);
+  }
+
+  // ── MODAL ──
+  function openModal(id) {
+    currentProduct = products.find(p => p.id === id);
+    if (!currentProduct) return;
+    document.getElementById('modal-platform').textContent = currentProduct.platform;
+    document.getElementById('modal-title').textContent = currentProduct.name;
+    document.getElementById('modal-desc').textContent = currentProduct.desc;
+    document.getElementById('modal-price').textContent =
+      currentProduct.price === 0 ? 'GRATIS' : `$${currentProduct.price.toFixed(2)} USD`;
+    document.getElementById('card-form').style.display = 'none';
+    document.getElementById('paypal-form').style.display = 'none';
+    document.getElementById('checkout-btn').textContent =
+      currentProduct.price === 0 ? 'Descargar gratis' : 'Confirmar pago';
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target.id === 'modal') closeModal();
+  }
+
+  function selectPay(method) {
+    document.getElementById('card-form').style.display = method === 'card' ? 'block' : 'none';
+    document.getElementById('paypal-form').style.display = method === 'paypal' ? 'block' : 'none';
+  }
+
+  function completePurchase() {
+    closeModal();
+    const msg = currentProduct?.price === 0
+      ? '⬇️ Descarga iniciada — revisa tu carpeta de descargas'
+      : `✅ ¡Pago exitoso! Descargando "${currentProduct?.name}"`;
+    showToast(msg);
+  }
+
+  // ── SELL MODAL ──
+  function openSellModal() {
+    document.getElementById('sell-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSellModal() {
+    document.getElementById('sell-modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeSellOutside(e) {
+    if (e.target.id === 'sell-modal') closeSellModal();
+  }
+
+  // ── CHIP TOGGLE ──
+  document.addEventListener('click', e => {
+    if (e.target.classList.contains('chip')) {
+      e.target.closest('.platform-chips')?.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      e.target.classList.add('active');
+    }
+  });
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // ── INIT ──
+  renderProducts(products);
+  renderCreators();
+</script>
+</body>
+</html>
